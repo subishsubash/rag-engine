@@ -17,7 +17,7 @@ Client
 │        ↓
 │   Text Splitter
 │        ↓
-│   BAAI Embeddings
+│   Gemini Embeddings
 │        ↓
 │   FAISS Vector Store (persisted)
 │
@@ -27,7 +27,7 @@ Client
 │      ↓
 │   Context Construction
 │      ↓
-│   Ollama (LLM)
+│   Gemini (LLM)
 │      ↓
 │   Answer
 
@@ -42,6 +42,7 @@ Client
   - DOC / DOCX
   - TXT files
   - Web URLs
+  - Excel
 - Local LLM inference using **Ollama**
 - Config-driven model switching
 - FAISS persistence for fast retrieval
@@ -127,12 +128,7 @@ LLM_MODEL_ID=OLLAMA
 ## Prerequisites
 
 * Python 3.9+
-* Ollama installed locally
-* Required LLM pulled in Ollama
 
-```bash
-ollama pull llama3.2:3b
-```
 
 ---
 
@@ -145,7 +141,7 @@ cd <repo>
 python -m venv venv
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 venv\Scripts\activate 
-pip install fastapi uvicorn[standard] python-multipart pydantic langchain sentence-transformers faiss-cpu PyPDF2 python-docx beautifulsoup4 requests tqdm python-dotenv transformers ollama langchain-huggingface langchain openpyxl pandas langchain-community
+pip install fastapi uvicorn[standard] python-multipart pydantic faiss-cpu PyPDF2 python-docx beautifulsoup4 requests tqdm python-dotenv openpyxl pandas google-genai langchain langchain-community
 ```
 
 ---

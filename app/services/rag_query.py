@@ -1,8 +1,9 @@
 from app.utils.faiss_store import load_faiss
 from app.config.config import settings
-import ollama
 import logging
 import re
+from google import genai
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -38,20 +39,23 @@ def retrieve_and_answer(question: str, topk: int = 5, temperature: float = None)
         ANSWER:
         """
 
-    # This implementation work with ollama with llama3.2:3b installed with in machine, where the code running.
-    if settings.LLM_MODEL_ID == 'OLLAMA':
-        # connect with ollama.
-        logging.info("Invoking LLM call to OLLAMA")
-        result = ollama.chat(
-            model=settings.LLM_MODEL,
-            messages=[{"role": "user", "content": prompt}],
-            options={"temperature": temperature or settings.TEMPERATURE}
+    # -----------------------------
+    # GEMINI LLM
+    # -----------------------------
+    if settings.LLM_MODEL_ID == "GEMINI":
+        logging.info("Invoking LLM call to GEMINI")
+
+        client = genai.Client(api_key=settings.GOOGLE_API_KEY)
+
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
         )
 
-    # Similar implementation can be done for other models.
+        answer = response.text
 
     return {
-        "answer": result["message"]["content"],
+        "answer": answer,
         "chunks_used": len(docs)
     }
 

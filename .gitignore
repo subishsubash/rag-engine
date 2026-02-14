@@ -4,3 +4,5 @@ app/config/api_keys.json
 models/
 faiss_index/
 tmp_uploads/
+faiss_meta.pkl
+.idea/
